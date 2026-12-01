@@ -74,6 +74,10 @@ function App() {
     setPage(to);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
+  const isInvite =
+    location.hash.includes("access_token=") ||
+    new URLSearchParams(location.hash.slice(1)).get("type") === "invite";
+  if (isInvite) return <SetPassword />;
   if (page === "admin")
     return (
       <>
@@ -129,6 +133,73 @@ function App() {
         </div>
       </footer>
     </>
+  );
+}
+
+function SetPassword() {
+  const [password, setPassword] = useState("");
+  const [confirm, setConfirm] = useState("");
+  const [error, setError] = useState("");
+  const [done, setDone] = useState(false);
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    setError("");
+    if (password.length < 8) return setError("Use at least 8 characters.");
+    if (password !== confirm) return setError("The passwords do not match.");
+    if (!supabase) return setError("Supabase is not configured.");
+    const { error } = await supabase.auth.updateUser({ password });
+    if (error) return setError(error.message);
+    setDone(true);
+    history.replaceState(null, "", `${location.pathname}#admin`);
+  }
+  return (
+    <main className="admin-login">
+      <div className="login-box">
+        <span className="brand-mark">M</span>
+        <p className="eyebrow">MartyPartyMoto owner access</p>
+        <h1>
+          Set your
+          <br />
+          <i>password.</i>
+        </h1>
+        {done ? (
+          <>
+            <p>
+              Your password is set. You can now sign in to the workshop
+              dashboard.
+            </p>
+            <a className="button submit" href="#admin">
+              Open owner login <ArrowRight size={17} />
+            </a>
+          </>
+        ) : (
+          <form onSubmit={submit}>
+            <label>
+              Password
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                autoComplete="new-password"
+              />
+            </label>
+            <label>
+              Confirm password
+              <input
+                type="password"
+                value={confirm}
+                onChange={(e) => setConfirm(e.target.value)}
+                autoComplete="new-password"
+              />
+            </label>
+            {error && <div className="error">{error}</div>}
+            <button className="button submit">
+              Set password <ArrowRight size={17} />
+            </button>
+          </form>
+        )}
+      </div>
+    </main>
   );
 }
 
