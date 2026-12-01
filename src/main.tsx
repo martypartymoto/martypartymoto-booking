@@ -290,7 +290,7 @@ function Home({ go }: { go: (p: "home" | "book" | "admin") => void }) {
           <h2>
             Малък сервиз.
             <br />
-            <i>Сериозни</i> стандарти.
+            <i>Сериозни</i>{" "}стандарти.
           </h2>
           <p>
             От редовна поддръжка до проблеми, които отлагаш — работим фокусирано
@@ -321,7 +321,7 @@ function Home({ go }: { go: (p: "home" | "book" | "admin") => void }) {
       <section id="about" className="quote-section">
         <div className="quote-mark">“</div>
         <blockquote>
-          Good service is more than a finished job. It’s knowing exactly what
+          Добрият сервиз е повече от завършен ремонт. Важно е да знаеш точно
           какво се случи с мотора ти.
         </blockquote>
         <p>— СТАНДАРТЪТ MARTY PARTY</p>
