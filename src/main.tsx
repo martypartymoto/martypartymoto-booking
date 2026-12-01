@@ -134,7 +134,7 @@ function App() {
           <p>Сервиз за мотоциклети, ATV и електрически мотори.</p>
         </div>
         <div className="footer-links">
-          <span>село Елесница, Елин Пелин</span>
+          <span>село Елешница, Елин Пелин</span>
           <a href="tel:+359896303061">+359 896 303 061</a>
           <a href="#admin" onClick={() => go("admin")}>
             Вход за собственик
@@ -243,16 +243,12 @@ function Home({ go }: { go: (p: "home" | "book" | "admin") => void }) {
         </div>
         <div className="hero-art">
           <div className="speed-lines" />
-          <div className="wheel wheel-back" />
-          <div className="wheel wheel-front" />
-          <div className="bike-body">
-            <div className="tank" />
-            <div className="seat" />
-            <div className="frame" />
-            <div className="handle" />
-            <div className="fork" />
-          </div>
-          <div className="art-label">RLM / 01</div>
+          <img
+            className="hero-bike-image"
+            src="/images/honda-cr125r-outline.png"
+            alt="Контур на Honda CR125R от 1996 г."
+          />
+          <div className="art-label">CR125R / 96</div>
         </div>
       </section>
       <section className="trust-strip">
@@ -339,7 +335,7 @@ function Home({ go }: { go: (p: "home" | "book" | "admin") => void }) {
           <Clock3 />
           <div>
             <b>Само с предварително записан час</b>
-            <span>село Елесница, Елин Пелин · +359 896 303 061</span>
+            <span>село Елешница, Елин Пелин · +359 896 303 061</span>
           </div>
           <button className="button" onClick={() => go("book")}>
             Изпрати заявка <ArrowRight size={17} />
@@ -559,8 +555,9 @@ function BookingForm({ go }: { go: (p: "home" | "book" | "admin") => void }) {
               name="appointment_date"
               value={form.appointment_date}
               onChange={update}
-              onInput={(e) => update(e as React.ChangeEvent<HTMLInputElement>)}
               type="date"
+              lang="bg-BG"
+              aria-label="Избери дата за посещение"
               min={new Date().toISOString().slice(0, 10)}
             />
           </label>
