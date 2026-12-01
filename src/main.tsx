@@ -46,6 +46,15 @@ const statuses: BookingStatus[] = [
   "Completed",
   "Cancelled",
 ];
+const statusLabels: Record<BookingStatus | "All", string> = {
+  All: "Всички",
+  Pending: "Чакащо",
+  Confirmed: "Потвърдено",
+  "Motorcycle received": "Моторът е приет",
+  Completed: "Завършено",
+  Cancelled: "Отказано",
+};
+const labelStatus = (status: BookingStatus | "All") => statusLabels[status];
 
 function App() {
   const [page, setPage] = useState<"home" | "book" | "admin">(
@@ -100,16 +109,16 @@ function App() {
         </button>
         <nav className={menu ? "open" : ""}>
           <a href="#services" onClick={() => setMenu(false)}>
-            Services
+            Услуги
           </a>
           <a href="#about" onClick={() => setMenu(false)}>
-            Our approach
+            За нас
           </a>
           <a href="#contact" onClick={() => setMenu(false)}>
-            Contact
+            Контакти
           </a>
           <button className="button small" onClick={() => go("book")}>
-            Book service <ArrowRight size={16} />
+            Запази час <ArrowRight size={16} />
           </button>
         </nav>
       </header>
@@ -122,13 +131,13 @@ function App() {
               MARTY PARTY <em>MOTO</em>
             </span>
           </span>
-          <p>Motorcycle, ATV &amp; e-moto service, without the guesswork.</p>
+          <p>Сервиз за мотоциклети, ATV и електрически мотори.</p>
         </div>
         <div className="footer-links">
           <span>село Елесница, Елин Пелин</span>
           <a href="tel:+359896303061">+359 896 303 061</a>
           <a href="#admin" onClick={() => go("admin")}>
-            Owner login
+            Вход за собственик
           </a>
         </div>
       </footer>
@@ -175,7 +184,7 @@ function SetPassword() {
         ) : (
           <form onSubmit={submit}>
             <label>
-              Password
+              Парола
               <input
                 type="password"
                 value={password}
@@ -209,27 +218,26 @@ function Home({ go }: { go: (p: "home" | "book" | "admin") => void }) {
       <section className="hero">
         <div className="hero-copy">
           <p className="eyebrow">
-            <span className="live-dot" /> Motorcycle · ATV · e-moto workshop
+            <span className="live-dot" /> МОТОЦИКЛЕТИ · ATV · E-MOTO СЕРВИЗ
           </p>
           <h1>
-            Keep your ride
+            Поддържай мотора си
             <br />
-            <i>sharp.</i>
+            <i>в отлична форма.</i>
           </h1>
           <p className="hero-text">
-            Straightforward maintenance and thoughtful repairs for the miles
-            ahead. Tell us what your motorcycle needs and we’ll take it from
-            there.
+            Ясна поддръжка и внимателни ремонти за безпроблемни километри.
+            Кажи ни от какво има нужда моторът и ще поемем оттам.
           </p>
           <button className="button" onClick={() => go("book")}>
-            Book an appointment <ArrowRight size={17} />
+            Запази час <ArrowRight size={17} />
           </button>
           <div className="hero-note">
             <ShieldCheck size={18} />
             <span>
-              Requests reviewed by a real mechanic
+              Всяка заявка се преглежда от механик
               <br />
-              <b>No payment required to request a slot</b>
+              <b>Заявката за час е напълно безплатна</b>
             </span>
           </div>
         </div>
@@ -251,63 +259,62 @@ function Home({ go }: { go: (p: "home" | "book" | "admin") => void }) {
         <div>
           <b>01</b>
           <span>
-            HONEST
+            ЧЕСТНА
             <br />
-            DIAGNOSIS
+            ДИАГНОСТИКА
           </span>
         </div>
         <div>
           <b>02</b>
           <span>
-            QUALITY
+            КАЧЕСТВЕНИ
             <br />
-            PARTS
+            ЧАСТИ
           </span>
         </div>
         <div>
           <b>03</b>
           <span>
-            BUILT TO
+            СЪЗДАДЕН ЗА
             <br />
-            LAST
+            ДЪЛЪГ ЖИВОТ
           </span>
         </div>
         <div className="strip-aside">
-          Your motorcycle is kept active in our system until it’s safely back
-          with you.
+          Следим мотора ти, докато не се върне безопасно при теб.
         </div>
       </section>
       <section id="services" className="services">
         <div className="section-head">
-          <p className="eyebrow">What we do</p>
+          <p className="eyebrow">Какво правим</p>
           <h2>
-            Small shop.
+            Малък сервиз.
             <br />
-            <i>Serious</i> standards.
+            <i>Сериозни</i> стандарти.
           </h2>
           <p>
-            From routine upkeep to the problems you’ve been putting off, we keep
-            the work focused and the communication clear.
+            От редовна поддръжка до проблеми, които отлагаш — работим фокусирано
+            и обясняваме всичко ясно.
           </p>
         </div>
         <div className="service-grid">
           <Service
             icon={<Wrench />}
             num="01"
-            title="Maintenance"
-            text="Oil, filters, chains, brakes, tires, and the details that keep your ride dependable."
+            title="Поддръжка"
+            text="Масла, филтри, вериги, спирачки, гуми и всичко нужно за надеждно каране."
           />
           <Service
             icon={<Gauge />}
             num="02"
-            title="Diagnostics"
-            text="Clear answers for warning lights, strange noises, and anything that doesn’t feel right."
+            title="Диагностика"
+            text="Ясни отговори при лампи, странни шумове и всичко, което не работи както трябва."
           />
           <Service
             icon={<Zap />}
             num="03"
-            title="Repairs"
-            text="Careful mechanical and electrical work, explained before we turn a wrench."
+            title="Ремонти"
+            text="Прецизна механична и електрическа работа, обяснена преди да започнем."
           />
         </div>
       </section>
@@ -315,27 +322,27 @@ function Home({ go }: { go: (p: "home" | "book" | "admin") => void }) {
         <div className="quote-mark">“</div>
         <blockquote>
           Good service is more than a finished job. It’s knowing exactly what
-          happened to your bike.
+          какво се случи с мотора ти.
         </blockquote>
-        <p>— THE MARTY PARTY STANDARD</p>
+        <p>— СТАНДАРТЪТ MARTY PARTY</p>
       </section>
       <section id="contact" className="contact">
         <div>
-          <p className="eyebrow">Ready when you are</p>
+          <p className="eyebrow">Когато си готов</p>
           <h2>
-            Give your bike
+            Дай на мотора си
             <br />
-            <i>the good stuff.</i>
+            <i>най-доброто.</i>
           </h2>
         </div>
         <div className="contact-card">
           <Clock3 />
           <div>
-            <b>Appointment only</b>
+            <b>Само с предварително записан час</b>
             <span>село Елесница, Елин Пелин · +359 896 303 061</span>
           </div>
           <button className="button" onClick={() => go("book")}>
-            Start a request <ArrowRight size={17} />
+            Изпрати заявка <ArrowRight size={17} />
           </button>
         </div>
       </section>
@@ -362,7 +369,7 @@ function Service({
       <h3>{title}</h3>
       <p>{text}</p>
       <a href="#book">
-        Learn more <ArrowRight size={14} />
+        Научи повече <ArrowRight size={14} />
       </a>
     </article>
   );
@@ -395,7 +402,7 @@ function BookingForm({ go }: { go: (p: "home" | "book" | "admin") => void }) {
         .then(({ data, error }) => {
           if (error) {
             setAvailable([]);
-            setError("Could not load availability. Please try again.");
+            setError("Свободните часове не могат да се заредят. Опитай отново.");
           } else
             setAvailable((data || []).map((x: { slot: string }) => x.slot));
         });
@@ -406,18 +413,18 @@ function BookingForm({ go }: { go: (p: "home" | "book" | "admin") => void }) {
     setError("");
     if (!Object.values(form).every(Boolean))
       return setError(
-        "Please complete every field so the mechanic has enough context.",
+        "Попълни всички полета, за да може механикът да се подготви.",
       );
     if (new Date(form.appointment_date + "T23:59") < new Date())
-      return setError("Choose a future date.");
+      return setError("Избери бъдеща дата.");
     setLoading(true);
     if (supabase) {
       const { error } = await supabase.from("bookings").insert(form);
       if (error) {
         setError(
           error.message.includes("unique")
-            ? "That time was just taken. Choose another available slot."
-            : "We could not save your request. Please try again.",
+            ? "Този час току-що беше зает. Избери друг свободен час."
+            : "Заявката не беше запазена. Опитай отново.",
         );
         setLoading(false);
         return;
@@ -427,7 +434,7 @@ function BookingForm({ go }: { go: (p: "home" | "book" | "admin") => void }) {
     }
     setLoading(false);
     setNotice(
-      "Your appointment request has been submitted. We will contact you to confirm your appointment and discuss any additional details about your motorcycle.",
+      "Заявката ти е изпратена. Ще се свържем с теб, за да потвърдим часа и да уточним детайлите за мотора.",
     );
     setForm({
       customer_name: "",
@@ -445,24 +452,24 @@ function BookingForm({ go }: { go: (p: "home" | "book" | "admin") => void }) {
     <main className="booking-page">
       <div className="form-intro">
         <button className="back-link" onClick={() => go("home")}>
-          ← Back to MartyPartyMoto
+          ← Към MartyPartyMoto
         </button>
-        <p className="eyebrow">Service request / 01</p>
+        <p className="eyebrow">Заявка за сервиз / 01</p>
         <h1>
-          Let’s get your
+          Нека оправим
           <br />
-          <i>bike sorted.</i>
+          <i>мотора ти.</i>
         </h1>
         <p>
-          Tell us the essentials. We’ll review your request and contact you to
-          confirm the appointment.
+          Сподели най-важното. Ще прегледаме заявката и ще се свържем с теб,
+          за да потвърдим часа.
         </p>
         <div className="form-assurance">
           <LockKeyhole size={18} />
           <span>
-            Your details stay private.
+            Данните ти остават поверителни.
             <br />
-            <b>Requesting a slot is always free.</b>
+            <b>Заявката за час е безплатна.</b>
           </span>
         </div>
       </div>
@@ -470,11 +477,11 @@ function BookingForm({ go }: { go: (p: "home" | "book" | "admin") => void }) {
         <div className="form-section">
           <span className="step">01</span>
           <div>
-            <h3>About you</h3>
-            <p>How should we reach you?</p>
+            <h3>За теб</h3>
+            <p>Как да се свържем с теб?</p>
           </div>
           <label>
-            Name
+              Име
             <input
               name="customer_name"
               value={form.customer_name}
@@ -483,7 +490,7 @@ function BookingForm({ go }: { go: (p: "home" | "book" | "admin") => void }) {
             />
           </label>
           <label>
-            Phone
+              Телефон
             <input
               name="phone"
               value={form.phone}
@@ -496,12 +503,12 @@ function BookingForm({ go }: { go: (p: "home" | "book" | "admin") => void }) {
         <div className="form-section">
           <span className="step">02</span>
           <div>
-            <h3>Your motorcycle</h3>
-            <p>No dropdowns. You know your bike best.</p>
+            <h3>Твоят мотор</h3>
+            <p>Ти го познаваш най-добре — въведи марка и модел.</p>
           </div>
           <div className="two-col">
             <label>
-              Brand
+              Марка
               <input
                 name="bike_brand"
                 value={form.bike_brand}
@@ -510,7 +517,7 @@ function BookingForm({ go }: { go: (p: "home" | "book" | "admin") => void }) {
               />
             </label>
             <label>
-              Model
+              Модел
               <input
                 name="bike_model"
                 value={form.bike_model}
@@ -520,7 +527,7 @@ function BookingForm({ go }: { go: (p: "home" | "book" | "admin") => void }) {
             </label>
           </div>
           <label>
-            Year
+            Година
             <input
               name="bike_year"
               value={form.bike_year}
@@ -530,7 +537,7 @@ function BookingForm({ go }: { go: (p: "home" | "book" | "admin") => void }) {
             />
           </label>
           <label>
-            What’s going on?
+            Какъв е проблемът?
             <textarea
               name="problem_description"
               value={form.problem_description}
@@ -543,11 +550,11 @@ function BookingForm({ go }: { go: (p: "home" | "book" | "admin") => void }) {
         <div className="form-section">
           <span className="step">03</span>
           <div>
-            <h3>Find a time</h3>
-            <p>We’ll confirm the appointment with you.</p>
+            <h3>Избери час</h3>
+            <p>Ще потвърдим часа с теб по телефона.</p>
           </div>
           <label>
-            Preferred date
+            Предпочитана дата
             <input
               name="appointment_date"
               value={form.appointment_date}
@@ -573,7 +580,7 @@ function BookingForm({ go }: { go: (p: "home" | "book" | "admin") => void }) {
               ))}
               {available.length === 0 && (
                 <p className="muted">
-                  No times available on this date. Try another day.
+                  Няма свободни часове за тази дата. Избери друг ден.
                 </p>
               )}
             </div>
@@ -581,12 +588,12 @@ function BookingForm({ go }: { go: (p: "home" | "book" | "admin") => void }) {
         </div>
         {error && <div className="error">{error}</div>}
         <button className="button submit" disabled={loading}>
-          {loading ? "Sending request…" : "Send appointment request"}
+          {loading ? "Изпращане…" : "Изпрати заявка за час"}
           <ArrowRight size={17} />
         </button>
         <p className="fine-print">
-          Submitting a request does not automatically confirm your appointment.
-          We’ll call or text to finalize the details.
+          Изпращането на заявка не потвърждава автоматично часа. Ще се обадим
+          или ще пишем, за да уточним детайлите.
         </p>
       </form>
       {notice && (
@@ -598,8 +605,8 @@ function BookingForm({ go }: { go: (p: "home" | "book" | "admin") => void }) {
             <div className="success-icon">
               <Check />
             </div>
-            <p className="eyebrow">Request received</p>
-            <h2>You’re on our list.</h2>
+            <p className="eyebrow">Заявката е получена</p>
+            <h2>Записахме те.</h2>
             <p>{notice}</p>
             <button
               className="button"
@@ -608,7 +615,7 @@ function BookingForm({ go }: { go: (p: "home" | "book" | "admin") => void }) {
                 go("home");
               }}
             >
-              Back to home <ArrowRight size={17} />
+              Към началото <ArrowRight size={17} />
             </button>
           </div>
         </div>
@@ -665,22 +672,22 @@ function Admin({ go }: { go: (p: "home" | "book" | "admin") => void }) {
     return (
       <main className="admin-login">
         <button className="back-link" onClick={() => go("home")}>
-          ← Back to site
+          ← Към сайта
         </button>
         <div className="login-box">
           <span className="brand-mark">R</span>
-          <p className="eyebrow">Owner access</p>
+          <p className="eyebrow">Достъп за собственик</p>
           <h1>
-            Workshop
+            Сервизен
             <br />
-            <i>control room.</i>
+            <i>контролен център.</i>
           </h1>
           <p>
-            Manage requests, availability, and bikes currently in the workshop.
+            Управлявай заявките, свободните часове и моторите в сервиза.
           </p>
           <form onSubmit={login}>
             <label>
-              Email
+              Имейл
               <input
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -691,7 +698,7 @@ function Admin({ go }: { go: (p: "home" | "book" | "admin") => void }) {
               />
             </label>
             <label>
-              Password
+              Парола
               <input
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -701,12 +708,12 @@ function Admin({ go }: { go: (p: "home" | "book" | "admin") => void }) {
             </label>
             {error && <div className="error">{error}</div>}
             <button className="button submit">
-              Sign in <ArrowRight size={17} />
+              Вход <ArrowRight size={17} />
             </button>
           </form>
           {!configured && (
             <p className="demo-hint">
-              Demo mode: enter any email and password.
+              Демо режим: въведи произволен имейл и парола.
             </p>
           )}
         </div>
@@ -720,18 +727,18 @@ function Admin({ go }: { go: (p: "home" | "book" | "admin") => void }) {
       <div className="dash-head">
         <div>
           <button className="back-link" onClick={() => go("home")}>
-            ← Public site
+            ← Публичен сайт
           </button>
-          <p className="eyebrow">Owner dashboard</p>
+          <p className="eyebrow">Табло на собственика</p>
           <h1>
-            Good morning,
+            Добро утро,
             <br />
-            <i>let’s get to it.</i>
+            <i>да започваме.</i>
           </h1>
         </div>
         <div className="dash-meta">
           <span className="secure">
-            <ShieldCheck size={16} /> Secure workspace
+            <ShieldCheck size={16} /> Защитено табло
           </span>
           <button
             className="button small"
@@ -740,13 +747,13 @@ function Admin({ go }: { go: (p: "home" | "book" | "admin") => void }) {
               setSession(null);
             }}
           >
-            Sign out
+            Изход
           </button>
         </div>
       </div>
       <div className="stat-row">
         <div>
-          <small>OPEN REQUESTS</small>
+            <small>ОТВОРЕНИ ЗАЯВКИ</small>
           <b>
             {
               bookings.filter(
@@ -756,11 +763,11 @@ function Admin({ go }: { go: (p: "home" | "book" | "admin") => void }) {
           </b>
         </div>
         <div>
-          <small>IN WORKSHOP</small>
+            <small>В СЕРВИЗА</small>
           <b>{workshop.length}</b>
         </div>
         <div>
-          <small>NEXT APPOINTMENT</small>
+            <small>СЛЕДВАЩ ЧАС</small>
           <b>
             {bookings[0]
               ? new Date(
@@ -776,12 +783,12 @@ function Admin({ go }: { go: (p: "home" | "book" | "admin") => void }) {
       <section className="dash-section">
         <div className="dash-section-head">
           <div>
-            <p className="eyebrow">All activity</p>
-            <h2>Bookings</h2>
+            <p className="eyebrow">Всички заявки</p>
+            <h2>Записвания</h2>
           </div>
           <select value={filter} onChange={(e) => setFilter(e.target.value)}>
             {["All", ...statuses].map((s) => (
-              <option key={s}>{s}</option>
+              <option key={s} value={s}>{labelStatus(s as BookingStatus | "All")}</option>
             ))}
           </select>
         </div>
@@ -812,7 +819,7 @@ function Admin({ go }: { go: (p: "home" | "book" | "admin") => void }) {
                   "status " + b.status.toLowerCase().replace(/ /g, "-")
                 }
               >
-                {b.status}
+                {labelStatus(b.status)}
               </span>
               <ChevronDown size={18} />
             </button>
@@ -821,9 +828,9 @@ function Admin({ go }: { go: (p: "home" | "book" | "admin") => void }) {
       </section>
       <section className="workshop">
         <div>
-          <p className="eyebrow">Physical inventory</p>
+          <p className="eyebrow">Мотори в сервиза</p>
           <h2>
-            Motorcycles in workshop <span>{workshop.length}</span>
+            Мотори в сервиза <span>{workshop.length}</span>
           </h2>
         </div>
         {workshop.length ? (
@@ -837,15 +844,15 @@ function Admin({ go }: { go: (p: "home" | "book" | "admin") => void }) {
                   {b.customer_name} · {b.problem_description}
                 </span>
                 <button onClick={() => setSelected(b)}>
-                  View booking <ArrowRight size={14} />
+                  Виж заявката <ArrowRight size={14} />
                 </button>
               </div>
             ))}
           </div>
         ) : (
           <p className="empty">
-            When a booking is marked “Motorcycle received”, it will appear here
-            until the job is completed.
+            Когато заявката бъде отбелязана като „Моторът е приет“, ще се показва
+            тук до приключване на ремонта.
           </p>
         )}
       </section>
@@ -855,34 +862,34 @@ function Admin({ go }: { go: (p: "home" | "book" | "admin") => void }) {
             <button className="close" onClick={() => setSelected(null)}>
               <X />
             </button>
-            <p className="eyebrow">Booking details</p>
+            <p className="eyebrow">Детайли за заявката</p>
             <h2>{selected.customer_name}</h2>
             <p className="modal-bike">
               {selected.bike_brand} {selected.bike_model} · {selected.bike_year}
             </p>
             <div className="detail-grid">
               <span>
-                <small>CONTACT</small>
+                <small>КОНТАКТ</small>
                 {selected.phone}
               </span>
               <span>
-                <small>APPOINTMENT</small>
+                <small>ЧАС</small>
                 {selected.appointment_date} at{" "}
                 {formatTime(selected.appointment_time)}
               </span>
               <span className="full">
-                <small>PROBLEM DESCRIPTION</small>
+                <small>ОПИСАНИЕ НА ПРОБЛЕМА</small>
                 {selected.problem_description}
               </span>
             </div>
             <label>
-              Update status
+              Промени статуса
               <select
                 value={selected.status}
                 onChange={(e) => updateStatus(e.target.value as BookingStatus)}
               >
                 {statuses.map((s) => (
-                  <option key={s}>{s}</option>
+                  <option key={s} value={s}>{labelStatus(s)}</option>
                 ))}
               </select>
             </label>
@@ -940,10 +947,10 @@ function Availability() {
   return (
     <section className="availability dashboard">
       <div>
-        <p className="eyebrow">Calendar control</p>
-        <h2>Block availability</h2>
+        <p className="eyebrow">Контрол на календара</p>
+        <h2>Блокирай часове</h2>
         <p className="empty">
-          Keep a day or a specific time off the public booking calendar.
+          Скрий цял ден или конкретен час от публичния календар.
         </p>
       </div>
       <div className="block-form">
@@ -953,7 +960,7 @@ function Availability() {
           onChange={(e) => setDate(e.target.value)}
         />
         <select value={time} onChange={(e) => setTime(e.target.value)}>
-          <option value="">Entire day</option>
+          <option value="">Целият ден</option>
           {slots.map((s) => (
             <option key={s} value={s}>
               {formatTime(s)}
@@ -961,7 +968,7 @@ function Availability() {
           ))}
         </select>
         <button className="button small" onClick={add}>
-          Block time
+          Блокирай час
         </button>
       </div>
       <div className="blocked-list">
@@ -969,9 +976,9 @@ function Availability() {
           <div key={b.id}>
             <span>
               {b.blocked_date} ·{" "}
-              {b.blocked_time ? formatTime(b.blocked_time) : "Entire day"}
+              {b.blocked_time ? formatTime(b.blocked_time) : "Целият ден"}
             </span>
-            <button onClick={() => remove(b.id)}>Remove</button>
+          <button onClick={() => remove(b.id)}>Премахни</button>
           </div>
         ))}
       </div>
@@ -1001,18 +1008,18 @@ function CompletedRecords() {
   async function anonymize(id: string) {
     if (
       !supabase ||
-      !confirm("Anonymize this completed booking? This cannot be undone.")
+      !confirm("Анонимизирай тази завършена заявка? Това не може да се отмени.")
     )
       return;
     const { error } = await supabase
       .from("bookings")
       .update({
-        customer_name: "Anonymized customer",
+        customer_name: "Анонимен клиент",
         phone: "REDACTED",
         bike_brand: "REDACTED",
         bike_model: "REDACTED",
         bike_year: "REDACTED",
-        problem_description: "Completed service record anonymized.",
+        problem_description: "Записът за завършения сервиз е анонимизиран.",
       })
       .eq("id", id)
       .eq("status", "Completed");
@@ -1021,11 +1028,10 @@ function CompletedRecords() {
   if (!ready || !records.length) return null;
   return (
     <section className="retention dashboard">
-      <p className="eyebrow">Data retention</p>
-      <h2>Completed records</h2>
+      <p className="eyebrow">Съхранение на данни</p>
+      <h2>Завършени записи</h2>
       <p className="empty">
-        Anonymize completed customer details when you no longer need them for
-        operations.
+        Анонимизирай данните на клиентите, когато вече не са нужни за работа.
       </p>
       {records.map((r) => (
         <div className="retention-row" key={r.id}>
@@ -1033,7 +1039,7 @@ function CompletedRecords() {
             {r.customer_name} · {r.bike_brand} {r.bike_model} ·{" "}
             {r.appointment_date}
           </span>
-          <button onClick={() => anonymize(r.id)}>Anonymize</button>
+          <button onClick={() => anonymize(r.id)}>Анонимизирай</button>
         </div>
       ))}
     </section>
