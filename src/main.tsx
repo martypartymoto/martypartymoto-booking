@@ -25,6 +25,13 @@ import {
 } from "./supabase";
 import "./styles.css";
 
+const localDateString = (date = new Date()) => {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+};
+
 const demoBookings: Booking[] = [
   {
     id: "demo-1",
@@ -34,7 +41,7 @@ const demoBookings: Booking[] = [
     bike_model: "MT-09",
     bike_year: "2022",
     problem_description: "Front brake inspection and pad replacement.",
-    appointment_date: new Date().toISOString().slice(0, 10),
+    appointment_date: localDateString(),
     appointment_time: "09:30",
     status: "Confirmed",
   },
@@ -400,7 +407,9 @@ function BookingForm({ go }: { go: (p: "home" | "book" | "admin") => void }) {
             setAvailable([]);
             setError("Свободните часове не могат да се заредят. Опитай отново.");
           } else
-            setAvailable((data || []).map((x: { slot: string }) => x.slot));
+            setAvailable(
+              (data || []).map((x: { slot: string }) => String(x.slot).slice(0, 5)),
+            );
         });
     else setAvailable(slots);
   }, [form.appointment_date]);
@@ -411,7 +420,10 @@ function BookingForm({ go }: { go: (p: "home" | "book" | "admin") => void }) {
       return setError(
         "Попълни всички полета, за да може механикът да се подготви.",
       );
-    if (new Date(form.appointment_date + "T23:59") < new Date())
+    const selectedDate = new Date(`${form.appointment_date}T00:00:00`);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    if (selectedDate < today)
       return setError("Избери бъдеща дата.");
     setLoading(true);
     if (supabase) {
@@ -558,7 +570,7 @@ function BookingForm({ go }: { go: (p: "home" | "book" | "admin") => void }) {
               type="date"
               lang="bg-BG"
               aria-label="Избери дата за посещение"
-              min={new Date().toISOString().slice(0, 10)}
+              min={localDateString()}
             />
           </label>
           {form.appointment_date && (
